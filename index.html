@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>写给你的一封信</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f7f5f2;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Helvetica Neue", Arial, sans-serif;
+      color: #333;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: none;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 40px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .letter {
+      font-size: 17px;
+      line-height: 1.9;
+      white-space: pre-wrap;
+    }
+
+    .open-box {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .open-btn {
+      padding: 14px 28px;
+      border: 1px solid #333;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .music {
+      margin-top: 50px;
+      text-align: center;
+      font-size: 14px;
+      color: #666;
+    }
+
+    .music button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: 1px solid #999;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: 13px;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="open-box" id="openBox">
+    <button class="open-btn" onclick="openLetter()">点击打开信件</button>
+  </div>
+
+  <div class="container" id="content">
+    <h1>写给你的一封信</h1>
+    <div class="letter" id="letter"></div>
+
+    <div class="music">
+      <div>这首歌，是我写这封信时一直在听的</div>
+      <button onclick="playMusic()">播放音乐</button>
+      <audio id="audio" src="音乐.mp3"></audio>
+    </div>
+
+    <div class="footer">如果你看到这里，谢谢你。</div>
+  </div>
+
+  <script>
+    const text = `从刚见面那一刻起到现在，
+我都不知道我是否真的喜欢你，
+但是每次看到你笑，
+我就想跟着一起笑。
+
+看到你开心，
+我也会发自内心地很开心。
+
+我想把我每天的日常，
+和我的过往，
+哪怕不堪，
+都想与你分享。
+
+我是一个不太爱说话的人，
+但是遇见了你，
+总感觉有着讲不完的话题，
+和聊不完的心事。
+
+怕你看到我的纠结，
+又怕你看不到我的喜欢，
+所以用这封电子信封，
+告诉你我的真实想法。
+
+喜欢你可能是一时的，
+但是每天都想见到你，
+是真实的。`;
+
+    let index = 0;
+
+    function openLetter() {
+      document.getElementById("openBox").style.display = "none";
+      document.getElementById("content").style.display = "block";
+      typeWriter();
+    }
+
+    function typeWriter() {
+      if (index < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+
+    function playMusic() {
+      document.getElementById("audio").play();
+    }
+  </script>
+</body>
+</html>
